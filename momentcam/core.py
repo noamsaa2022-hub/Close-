@@ -149,3 +149,18 @@ def tune(samples, model, epochs=400, lr=0.1):
     new.update({"weights": [float(v) for v in w], "bias": 0.0, "threshold": float(-b / norm),
                 "trained_on": int(len(y))})
     return new
+
+
+def backup(video, dst, height=240, kbps=180):
+    """Small low-resolution copy of the WHOLE video, so a missed moment can still be recovered
+    (and learned from) after the big original is gone."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"scale=-2:{height}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{kbps}k", "-c:a", "aac", "-b:a", "32k",
+                    "-ac", "1", dst], check=True)
+    return dst
+
+
+def clip(src, start, end, dst):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}", "-i", src,
+                    "-t", f"{end - start:.2f}", "-c", "copy", dst], check=True)
+    return dst
