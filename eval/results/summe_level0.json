@@ -1,0 +1,646 @@
+{
+ "videos": 25,
+ "budget": 0.15,
+ "level0": {
+  "f": 0.19871776432643073,
+  "f_best_person": 0.39749633987392335,
+  "rho": 0.09769510260214778
+ },
+ "level0_per_video": [
+  {
+   "video": "Air_Force_One",
+   "f": 0.4426177939298392,
+   "f_best_person": 0.6160849772382397,
+   "rho": 0.5836975621304111
+  },
+  {
+   "video": "Base jumping",
+   "f": 0.10172824371207062,
+   "f_best_person": 0.27306273062730635,
+   "rho": -0.1783295754794891
+  },
+  {
+   "video": "Bearpark_climbing",
+   "f": 0.19408599703702045,
+   "f_best_person": 0.3346613545816733,
+   "rho": 0.4239391039240837
+  },
+  {
+   "video": "Bike Polo",
+   "f": 0.1728119681225576,
+   "f_best_person": 0.39383938393839385,
+   "rho": 0.15797226701933628
+  },
+  {
+   "video": "Bus_in_Rock_Tunnel",
+   "f": 0.08239717150843706,
+   "f_best_person": 0.4231274638633377,
+   "rho": -0.02038128446066546
+  },
+  {
+   "video": "Car_railcrossing",
+   "f": 0.16125123712206307,
+   "f_best_person": 0.44203389830508477,
+   "rho": 0.08612460148762087
+  },
+  {
+   "video": "Cockpit_Landing",
+   "f": 0.285682469202546,
+   "f_best_person": 0.4262042389210019,
+   "rho": 0.22240060534365722
+  },
+  {
+   "video": "Cooking",
+   "f": 0.1720263114809037,
+   "f_best_person": 0.4120879120879121,
+   "rho": -0.08895327457110003
+  },
+  {
+   "video": "Eiffel Tower",
+   "f": 0.10011425577117111,
+   "f_best_person": 0.21127765881513205,
+   "rho": -0.05051633357390526
+  },
+  {
+   "video": "Excavators river crossing",
+   "f": 0.11938731233281205,
+   "f_best_person": 0.21175661739429358,
+   "rho": 0.040596787281355365
+  },
+  {
+   "video": "Fire Domino",
+   "f": 0.12244715643589717,
+   "f_best_person": 0.2680851063829787,
+   "rho": 0.14824817691817846
+  },
+  {
+   "video": "Jumps",
+   "f": 0.4603798210514755,
+   "f_best_person": 0.6176470588235294,
+   "rho": 0.034235196575110136
+  },
+  {
+   "video": "Kids_playing_in_leaves",
+   "f": 0.07249117117952905,
+   "f_best_person": 0.3033586132177682,
+   "rho": 0.08640083198807444
+  },
+  {
+   "video": "Notre_Dame",
+   "f": 0.10608195567128723,
+   "f_best_person": 0.36803519061583584,
+   "rho": 0.05682951245460074
+  },
+  {
+   "video": "Paintball",
+   "f": 0.3023223802901188,
+   "f_best_person": 0.5688941454760497,
+   "rho": 0.14791360911829518
+  },
+  {
+   "video": "Playing_on_water_slide",
+   "f": 0.029006436686199146,
+   "f_best_person": 0.2197558268590455,
+   "rho": -0.4452029265115388
+  },
+  {
+   "video": "Saving dolphines",
+   "f": 0.09547086409397794,
+   "f_best_person": 0.22837022132796783,
+   "rho": -0.30276789238953744
+  },
+  {
+   "video": "Scuba",
+   "f": 0.1257951703157748,
+   "f_best_person": 0.43856920684292383,
+   "rho": 0.028978620425549273
+  },
+  {
+   "video": "St Maarten Landing",
+   "f": 0.468520431698416,
+   "f_best_person": 0.6607929515418502,
+   "rho": 0.3219782829493866
+  },
+  {
+   "video": "Statue of Liberty",
+   "f": 0.10476714362604475,
+   "f_best_person": 0.32241379310344825,
+   "rho": 0.20464177301732517
+  },
+  {
+   "video": "Uncut_Evening_Flight",
+   "f": 0.3810485773644172,
+   "f_best_person": 0.5582215949188427,
+   "rho": 0.3790893346387782
+  },
+  {
+   "video": "Valparaiso_Downhill",
+   "f": 0.24764032845811676,
+   "f_best_person": 0.48429319371727747,
+   "rho": 0.27588723915132046
+  },
+  {
+   "video": "car_over_camera",
+   "f": 0.36611195549624187,
+   "f_best_person": 0.6785714285714286,
+   "rho": 0.21963455201790744
+  },
+  {
+   "video": "paluma_jump",
+   "f": 0.10278761700151882,
+   "f_best_person": 0.21482602118003025,
+   "rho": 0.028796142827918772
+  },
+  {
+   "video": "playing_ball",
+   "f": 0.15097033857233305,
+   "f_best_person": 0.26143790849673204,
+   "rho": 0.0811646527710209
+  }
+ ],
+ "only_motion": {
+  "f": 0.18623915150665446,
+  "f_best_person": 0.4008977325459751,
+  "rho": 0.09493992459016054
+ },
+ "only_shake": {
+  "f": 0.19601039915381477,
+  "f_best_person": 0.3871587731964613,
+  "rho": 0.08266911693478236
+ },
+ "only_sound": {
+  "f": 0.1587717605500368,
+  "f_best_person": 0.37844769570742715,
+  "rho": 0.05412536360091804
+ },
+ "only_sound_jump": {
+  "f": 0.14057388156838427,
+  "f_best_person": 0.3308535126572803,
+  "rho": 0.05305019140448199
+ },
+ "uniform": {
+  "f": 0.17005010438772586,
+  "f_best_person": 0.3393308916644536,
+  "rho": 0.04743739813200887
+ },
+ "random_mean": {
+  "f": 0.13869329661476082,
+  "f_best_person": 0.29193616143323775,
+  "rho": 0.01349298365523355
+ },
+ "random_std": {
+  "f": 0.012079436327973335,
+  "f_best_person": 0.0171608432151866,
+  "rho": 0.033413271040460366
+ },
+ "human_per_video": [
+  {
+   "video": "Air_Force_One",
+   "f": 0.33177214038820807,
+   "rho": 0.3514925149285295
+  },
+  {
+   "video": "Base jumping",
+   "f": 0.25749653322562854,
+   "rho": 0.34533268702343606
+  },
+  {
+   "video": "Bearpark_climbing",
+   "f": 0.20810091510208167,
+   "rho": 0.2586087862422362
+  },
+  {
+   "video": "Bike Polo",
+   "f": 0.32193632606442174,
+   "rho": 0.3932384378534728
+  },
+  {
+   "video": "Bus_in_Rock_Tunnel",
+   "f": 0.1978062686359832,
+   "rho": 0.2160557505936456
+  },
+  {
+   "video": "Car_railcrossing",
+   "f": 0.35677995041290955,
+   "rho": 0.41226272493152677
+  },
+  {
+   "video": "Cockpit_Landing",
+   "f": 0.278624975668385,
+   "rho": 0.2960989831062669
+  },
+  {
+   "video": "Cooking",
+   "f": 0.37893494465121313,
+   "rho": 0.47993186551314854
+  },
+  {
+   "video": "Eiffel Tower",
+   "f": 0.3120529880641563,
+   "rho": 0.39393074020298985
+  },
+  {
+   "video": "Excavators river crossing",
+   "f": 0.3029184436759964,
+   "rho": 0.3799881904256134
+  },
+  {
+   "video": "Fire Domino",
+   "f": 0.394141328533077,
+   "rho": 0.425948541665749
+  },
+  {
+   "video": "Jumps",
+   "f": 0.4826660312169327,
+   "rho": 0.5288278731725417
+  },
+  {
+   "video": "Kids_playing_in_leaves",
+   "f": 0.289232897045487,
+   "rho": 0.3137810133845384
+  },
+  {
+   "video": "Notre_Dame",
+   "f": 0.23103503143700516,
+   "rho": 0.25973600664999963
+  },
+  {
+   "video": "Paintball",
+   "f": 0.39864968276357315,
+   "rho": 0.47824628303146144
+  },
+  {
+   "video": "Playing_on_water_slide",
+   "f": 0.19517920546538636,
+   "rho": 0.2704744533793785
+  },
+  {
+   "video": "Saving dolphines",
+   "f": 0.18773549271551646,
+   "rho": 0.1481953912409143
+  },
+  {
+   "video": "Scuba",
+   "f": 0.2167536651063461,
+   "rho": 0.26806463063326585
+  },
+  {
+   "video": "St Maarten Landing",
+   "f": 0.4958518076573917,
+   "rho": 0.49894991994391114
+  },
+  {
+   "video": "Statue of Liberty",
+   "f": 0.18370925598265958,
+   "rho": 0.24142424286137018
+  },
+  {
+   "video": "Uncut_Evening_Flight",
+   "f": 0.3497423448572938,
+   "rho": 0.4010688859810298
+  },
+  {
+   "video": "Valparaiso_Downhill",
+   "f": 0.2721224179534906,
+   "rho": 0.33069261712420356
+  },
+  {
+   "video": "car_over_camera",
+   "f": 0.34582851195090425,
+   "rho": 0.43816403787711194
+  },
+  {
+   "video": "paluma_jump",
+   "f": 0.5086746871120981,
+   "rho": 0.48495759881324485
+  },
+  {
+   "video": "playing_ball",
+   "f": 0.27069649559618,
+   "rho": 0.387406989373556
+  }
+ ],
+ "human": {
+  "f": 0.31073769365129306,
+  "rho": 0.36011516663812565
+ },
+ "learned_leave_one_out_per_video": [
+  {
+   "video": "Air_Force_One",
+   "f": 0.4391146303499153,
+   "f_best_person": 0.6160849772382397,
+   "rho": 0.5998574075246139
+  },
+  {
+   "video": "Base jumping",
+   "f": 0.09774293156943473,
+   "f_best_person": 0.22794117647058826,
+   "rho": -0.2682787500434526
+  },
+  {
+   "video": "Bearpark_climbing",
+   "f": 0.18219368540745423,
+   "f_best_person": 0.30614300100704933,
+   "rho": 0.4319415612337262
+  },
+  {
+   "video": "Bike Polo",
+   "f": 0.17648897662204,
+   "f_best_person": 0.33003300330033003,
+   "rho": 0.10873699773926275
+  },
+  {
+   "video": "Bus_in_Rock_Tunnel",
+   "f": 0.08270664228815103,
+   "f_best_person": 0.4231274638633377,
+   "rho": 0.03933937768753409
+  },
+  {
+   "video": "Car_railcrossing",
+   "f": 0.2609745377468118,
+   "f_best_person": 0.6010854816824966,
+   "rho": 0.11822872229906027
+  },
+  {
+   "video": "Cockpit_Landing",
+   "f": 0.2645764466782015,
+   "f_best_person": 0.3824575266693007,
+   "rho": 0.20414761968241332
+  },
+  {
+   "video": "Cooking",
+   "f": 0.24178136771045472,
+   "f_best_person": 0.4120879120879121,
+   "rho": -0.0658621590482186
+  },
+  {
+   "video": "Eiffel Tower",
+   "f": 0.12746492510598767,
+   "f_best_person": 0.27667984189723316,
+   "rho": 0.0204609373283278
+  },
+  {
+   "video": "Excavators river crossing",
+   "f": 0.10057814404469734,
+   "f_best_person": 0.24036123654046543,
+   "rho": -0.015724826524641616
+  },
+  {
+   "video": "Fire Domino",
+   "f": 0.11559965615565357,
+   "f_best_person": 0.3389121338912134,
+   "rho": 0.27721950111015414
+  },
+  {
+   "video": "Jumps",
+   "f": 0.030130846112764172,
+   "f_best_person": 0.3897058823529412,
+   "rho": -0.38312397979524543
+  },
+  {
+   "video": "Kids_playing_in_leaves",
+   "f": 0.06335554474470916,
+   "f_best_person": 0.26301369863013696,
+   "rho": -0.005700927437137276
+  },
+  {
+   "video": "Notre_Dame",
+   "f": 0.06428053922783589,
+   "f_best_person": 0.20527859237536658,
+   "rho": 0.06558286732207398
+  },
+  {
+   "video": "Paintball",
+   "f": 0.3222680026850253,
+   "f_best_person": 0.5917159763313609,
+   "rho": 0.1523868781569283
+  },
+  {
+   "video": "Playing_on_water_slide",
+   "f": 0.03809730873456722,
+   "f_best_person": 0.21951219512195122,
+   "rho": -0.41649030003404575
+  },
+  {
+   "video": "Saving dolphines",
+   "f": 0.09613485783148873,
+   "f_best_person": 0.25829145728643216,
+   "rho": -0.3005731115989234
+  },
+  {
+   "video": "Scuba",
+   "f": 0.22851798888039712,
+   "f_best_person": 0.5667215815485996,
+   "rho": 0.05945835340397604
+  },
+  {
+   "video": "St Maarten Landing",
+   "f": 0.39159549963963985,
+   "f_best_person": 0.6072874493927126,
+   "rho": 0.26309596490106635
+  },
+  {
+   "video": "Statue of Liberty",
+   "f": 0.09709485837957287,
+   "f_best_person": 0.4155172413793103,
+   "rho": 0.19076132416507122
+  },
+  {
+   "video": "Uncut_Evening_Flight",
+   "f": 0.35383501683395713,
+   "f_best_person": 0.4967741935483871,
+   "rho": 0.37484288873317856
+  },
+  {
+   "video": "Valparaiso_Downhill",
+   "f": 0.27815385401247766,
+   "f_best_person": 0.5117801047120418,
+   "rho": 0.3530343639323358
+  },
+  {
+   "video": "car_over_camera",
+   "f": 0.3646862648304303,
+   "f_best_person": 0.7251552795031057,
+   "rho": 0.21998007982502943
+  },
+  {
+   "video": "paluma_jump",
+   "f": 0.0949205743329164,
+   "f_best_person": 0.22397476340694006,
+   "rho": -0.005963931153013935
+  },
+  {
+   "video": "playing_ball",
+   "f": 0.15655295027856247,
+   "f_best_person": 0.2702702702702703,
+   "rho": 0.12535771785204125
+  }
+ ],
+ "learned_leave_one_out": {
+  "f": 0.18675384200812584,
+  "f_best_person": 0.3959964976203089,
+  "rho": 0.08570858309048457
+ },
+ "learned_weights_all_videos": [
+  0.11498838580319842,
+  -0.0074996301519044285,
+  0.039865164937989916,
+  0.003396620123233999
+ ],
+ "pipeline_per_video": [
+  {
+   "video": "Air_Force_One",
+   "kept": 0.255896751223854,
+   "recall_of_human_picks": 0.66560272369401,
+   "moments": 2
+  },
+  {
+   "video": "Base jumping",
+   "kept": 0.3789384647917107,
+   "recall_of_human_picks": 0.3708749365374852,
+   "moments": 3
+  },
+  {
+   "video": "Bearpark_climbing",
+   "kept": 0.45375636037114636,
+   "recall_of_human_picks": 0.6646290636287858,
+   "moments": 3
+  },
+  {
+   "video": "Bike Polo",
+   "kept": 0.587467362924282,
+   "recall_of_human_picks": 0.7696353436185134,
+   "moments": 2
+  },
+  {
+   "video": "Bus_in_Rock_Tunnel",
+   "kept": 0.19879165854609238,
+   "recall_of_human_picks": 0.15706272310045893,
+   "moments": 2
+  },
+  {
+   "video": "Car_railcrossing",
+   "kept": 0.4782266009852217,
+   "recall_of_human_picks": 0.6016070260674578,
+   "moments": 1
+  },
+  {
+   "video": "Cockpit_Landing",
+   "kept": 0.48662392217554723,
+   "recall_of_human_picks": 0.6517441860465115,
+   "moments": 6
+  },
+  {
+   "video": "Cooking",
+   "kept": 0.0,
+   "recall_of_human_picks": 0.0,
+   "moments": 0
+  },
+  {
+   "video": "Eiffel Tower",
+   "kept": 0.05029169181251257,
+   "recall_of_human_picks": 0.012168770612987604,
+   "moments": 1
+  },
+  {
+   "video": "Excavators river crossing",
+   "kept": 0.11058533072729143,
+   "recall_of_human_picks": 0.1002014841024129,
+   "moments": 4
+  },
+  {
+   "video": "Fire Domino",
+   "kept": 0.0,
+   "recall_of_human_picks": 0.0,
+   "moments": 0
+  },
+  {
+   "video": "Jumps",
+   "kept": 0.4473684210526316,
+   "recall_of_human_picks": 0.7727699530516432,
+   "moments": 1
+  },
+  {
+   "video": "Kids_playing_in_leaves",
+   "kept": 0.2823972387825541,
+   "recall_of_human_picks": 0.2010145846544071,
+   "moments": 2
+  },
+  {
+   "video": "Notre_Dame",
+   "kept": 0.4010416666666667,
+   "recall_of_human_picks": 0.40662684548630673,
+   "moments": 5
+  },
+  {
+   "video": "Paintball",
+   "kept": 0.15846456692913385,
+   "recall_of_human_picks": 0.4651513880734714,
+   "moments": 2
+  },
+  {
+   "video": "Playing_on_water_slide",
+   "kept": 0.10766721044045677,
+   "recall_of_human_picks": 0.05243121647343831,
+   "moments": 1
+  },
+  {
+   "video": "Saving dolphines",
+   "kept": 0.04474038605416729,
+   "recall_of_human_picks": 0.048796216680997415,
+   "moments": 1
+  },
+  {
+   "video": "Scuba",
+   "kept": 0.0,
+   "recall_of_human_picks": 0.0,
+   "moments": 0
+  },
+  {
+   "video": "St Maarten Landing",
+   "kept": 0.5716733295259852,
+   "recall_of_human_picks": 0.7501810282404056,
+   "moments": 1
+  },
+  {
+   "video": "Statue of Liberty",
+   "kept": 0.27180947450168264,
+   "recall_of_human_picks": 0.2909888244447588,
+   "moments": 3
+  },
+  {
+   "video": "Uncut_Evening_Flight",
+   "kept": 0.23531844499586435,
+   "recall_of_human_picks": 0.5206698063840921,
+   "moments": 5
+  },
+  {
+   "video": "Valparaiso_Downhill",
+   "kept": 0.0,
+   "recall_of_human_picks": 0.0,
+   "moments": 0
+  },
+  {
+   "video": "car_over_camera",
+   "kept": 0.43929712460063897,
+   "recall_of_human_picks": 0.7283479117900702,
+   "moments": 5
+  },
+  {
+   "video": "paluma_jump",
+   "kept": 0.6157731157731158,
+   "recall_of_human_picks": 0.6350070578745715,
+   "moments": 2
+  },
+  {
+   "video": "playing_ball",
+   "kept": 0.28846153846153844,
+   "recall_of_human_picks": 0.1593573599652627,
+   "moments": 2
+  }
+ ],
+ "pipeline": {
+  "kept": 0.2745836264536837,
+  "recall_of_human_picks": 0.3609947380211219
+ }
+}
