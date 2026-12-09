@@ -33,7 +33,7 @@ def _feats(video):
 def scan(a):
     model = core.load_model(MODEL)
     X = _feats(a.video); sc = core.score(X, model)
-    ms = core.moments(sc, model, len(sc))
+    ms = core.moments(sc, model, len(sc), core.raw_score(X, model))
     if not a.no_cut:
         core.cut(a.video, ms, _cache(a.video))
     bk = os.path.join(_cache(a.video), "backup_lowres.mp4")

@@ -15,7 +15,7 @@ import numpy as np
 W, H, FPS, SR = 160, 90, 5, 8000
 FEATURES = ["motion", "shake", "sound", "sound_jump"]
 DEFAULT_MODEL = {"weights": [1.0, 0.6, 0.6, 0.4], "bias": 0.0, "threshold": 1.0,
-                 "pre_roll": 4.0, "post_roll": 3.0, "min_len": 3.0, "merge_gap": 4.0,
+                 "pre_roll": 4.0, "post_roll": 3.0, "min_len": 3.0, "min_core": 3.0, "merge_gap": 4.0,
                  "trained_on": 0}
 
 
@@ -92,13 +92,19 @@ def features(video):
     return X
 
 
+def raw_score(X, model):
+    """Per-second score before smoothing (used to measure how long the action really lasted)."""
+    raw = X @ np.array(model["weights"], np.float32) + model["bias"]
+    return raw / max(1e-6, sum(abs(w) for w in model["weights"]))
+
+
 def score(X, model):
     raw = X @ np.array(model["weights"], np.float32) + model["bias"]
     k = np.ones(3) / 3                      # smooth over 3 seconds
     return np.convolve(raw, k, mode="same") / max(1e-6, sum(abs(w) for w in model["weights"]))
 
 
-def moments(sc, model, total):
+def moments(sc, model, total, raw=None):
     hot = sc >= model["threshold"]
     segs, start = [], None
     for i, h in enumerate(hot):
@@ -108,6 +114,16 @@ def moments(sc, model, total):
             segs.append([start, i]); start = None
     if start is not None:
         segs.append([start, len(hot)])
+    # a bump or a camera shake is short; real action lasts. Drop hot stretches shorter than min_core,
+    # unless another hot stretch is close enough to be the same event.
+    core_len = model.get("min_core", 0)
+    keep = []
+    for i, (a, b) in enumerate(segs):
+        near = any(j != i and min(abs(a - segs[j][1]), abs(segs[j][0] - b)) <= model["merge_gap"] for j in range(len(segs)))
+        true_len = int((raw[a:b] >= model["threshold"]).sum()) if raw is not None else b - a
+        if true_len >= core_len or near:
+            keep.append([a, b])
+    segs = keep
     out = []
     for a, b in segs:
         a2, b2 = max(0.0, a - model["pre_roll"]), min(float(total), b + model["post_roll"])
@@ -151,11 +167,12 @@ def tune(samples, model, epochs=400, lr=0.1):
     return new
 
 
-def backup(video, dst, height=240, kbps=180):
+def backup(video, dst, height=180, kbps=70):
     """Small low-resolution copy of the WHOLE video, so a missed moment can still be recovered
     (and learned from) after the big original is gone."""
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"scale=-2:{height}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{kbps}k", "-c:a", "aac", "-b:a", "32k",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"fps=12,scale=-2:{height}",
+                    "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-maxrate", f"{2 * kbps}k",
+                    "-bufsize", f"{4 * kbps}k", "-c:a", "aac", "-b:a", "16k", "-ar", "16000",
                     "-ac", "1", dst], check=True)
     return dst
 
