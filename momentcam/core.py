@@ -19,8 +19,8 @@ DEFAULT_MODEL = {"weights": [1.0, 0.6, 0.6, 0.4], "bias": 0.0, "threshold": 1.0,
                  "trained_on": 0}
 
 
-def load_model(path):
-    m = dict(DEFAULT_MODEL)
+def load_model(path, default=None):
+    m = dict(default or DEFAULT_MODEL)
     if path and os.path.exists(path):
         m.update(json.load(open(path)))
     return m
@@ -135,16 +135,62 @@ def moments(sc, model, total, raw=None):
     return [m for m in out if m["end"] - m["start"] >= model["min_len"]]
 
 
-def cut(video, ms, outdir):
+def _concat(parts, dst):
+    """Joins files that have the same format into one, without re-encoding."""
+    lst = dst + ".txt"
+    with open(lst, "w", encoding="utf-8") as f:
+        for p in parts:
+            f.write("file '%s'\n" % os.path.abspath(p).replace("\\", "/").replace("'", "'\\''"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst],
+                   check=True)
+    os.remove(lst)
+
+
+def cut_span(chapters, start, end, dst):
+    """Copies [start, end] (seconds on the recording's clock) out of the recording, without re-encoding.
+    chapters: list of (file, start_second_in_recording, length). A span that crosses from one chapter file
+    into the next is cut from both and joined."""
+    from . import gopro                     # here, not at the top: gopro.py must stay usable on its own
+    parts = []
+    for i, (path, off, dur) in enumerate(chapters):
+        a, b = max(start, off), min(end, off + dur)
+        if b - a <= 0.05:
+            continue
+        piece = dst if not parts else "%s.part%d.mp4" % (dst, i)
+        head = ["ffmpeg", "-v", "error", "-y", "-ss", f"{a - off:.2f}", "-i", path, "-t", f"{b - a:.2f}"]
+        plain = head + ["-c", "copy", piece]
+        track = gopro.sensor_track_index(path)
+        done = False
+        if track is not None:
+            # keep the GoPro sensor track in the clip, so the clip can still be analysed or stabilised later
+            keep = head + ["-map", "0:v:0", "-map", "0:a:0?", "-map", f"0:{track}", "-c", "copy",
+                           "-copy_unknown", "-tag:d", "gpmd", piece]
+            done = subprocess.run(keep, capture_output=True).returncode == 0 and os.path.getsize(piece) > 0
+        if not done:
+            subprocess.run(plain, check=True)
+        parts.append(piece)
+    if len(parts) > 1:
+        first = dst + ".part_first.mp4"
+        os.replace(parts[0], first)
+        parts[0] = first
+        _concat(parts, dst)
+        for p in parts:
+            os.remove(p)
+    return dst if parts else None
+
+
+def cut_recording(chapters, ms, outdir):
     os.makedirs(outdir, exist_ok=True)
     files = []
     for i, m in enumerate(ms, 1):
-        dst = os.path.join(outdir, f"moment_{i:03d}.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{m['start']:.2f}", "-i", video,
-                        "-t", f"{m['end'] - m['start']:.2f}", "-c", "copy", dst], check=True)
+        dst = cut_span(chapters, m["start"], m["end"], os.path.join(outdir, f"moment_{i:03d}.mp4"))
         m["file"] = dst
         files.append(dst)
     return files
+
+
+def cut(video, ms, outdir):
+    return cut_recording([(video, 0.0, float("inf"))], ms, outdir)
 
 
 def tune(samples, model, epochs=400, lr=0.1):
@@ -167,14 +213,26 @@ def tune(samples, model, epochs=400, lr=0.1):
     return new
 
 
-def backup(video, dst, height=180, kbps=70):
-    """Small low-resolution copy of the WHOLE video, so a missed moment can still be recovered
-    (and learned from) after the big original is gone."""
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"fps=12,scale=-2:{height}",
-                    "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-maxrate", f"{2 * kbps}k",
-                    "-bufsize", f"{4 * kbps}k", "-c:a", "aac", "-b:a", "16k", "-ar", "16000",
-                    "-ac", "1", dst], check=True)
+def backup_recording(sources, dst, height=180, kbps=70):
+    """Small low-resolution copy of the WHOLE recording, so a missed moment can still be recovered
+    (and learned from) after the big originals are gone. sources: the chapter files, in order."""
+    lst = dst + ".txt"
+    with open(lst, "w", encoding="utf-8") as f:
+        for p in sources:
+            f.write("file '%s'\n" % os.path.abspath(p).replace("\\", "/").replace("'", "'\\''"))
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+                        "-map", "0:v:0", "-map", "0:a:0?", "-vf", f"fps=12,scale=-2:{height}",
+                        "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-maxrate", f"{2 * kbps}k",
+                        "-bufsize", f"{4 * kbps}k", "-c:a", "aac", "-b:a", "16k", "-ar", "16000",
+                        "-ac", "1", dst], check=True)
+    finally:
+        os.remove(lst)
     return dst
+
+
+def backup(video, dst, height=180, kbps=70):
+    return backup_recording([video], dst, height, kbps)
 
 
 def clip(src, start, end, dst):

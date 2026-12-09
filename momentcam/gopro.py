@@ -298,6 +298,18 @@ def is_gopro(path):
         return False
 
 
+def sensor_track_index(path):
+    """Position of the sensor track among the file's tracks (the stream number ffmpeg uses), or None."""
+    try:
+        with open(path, "rb") as f:
+            for i, t in enumerate(_tracks(f)):
+                if t["format"] == b"gpmd" and t["stbl"]:
+                    return i
+    except (OSError, ValueError, struct.error):
+        pass
+    return None
+
+
 def read_telemetry(path, streams=None):
     """Sensor streams of one file: {fourcc: {"t": seconds [n], "v": values [n, columns], "units", "name"}}.
     `streams`: which ones to return (e.g. ["ACCL", "GYRO"]); None = every stream that holds numbers.

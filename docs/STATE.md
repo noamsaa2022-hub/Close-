@@ -1,6 +1,6 @@
 # MomentCam: project state (working notes for the next run)
 
-Updated: 2026-12-09 10:40 (UTC+1)
+Updated: 2026-12-09 11:20 (UTC+1)
 
 ## Goal set on 9.12
 1. Make MomentCam good and make it work on a real camera, first a GoPro (the owner has one at home; model unknown).
@@ -21,7 +21,7 @@ Base: /tmp/claude-0/s/363937685147/scratchpad/data
 - raw-gopro/: long raw GoPro files with telemetry from archive.org (being collected by a sub-agent), manifest.json
 - val/ (next to data/): validation scripts and a venv with telemetry-parser; eval-cache/summe: cached features
 
-## Done on 9.12 (block 1, 09:40-10:40)
+## Done on 9.12 (block 1, 09:40-10:00)
 - `momentcam/gopro.py`: pure-Python reader for GoPro MP4 files (sensor streams with timing, HiLight tags, chapters, LRV).
   Checked on the 9 official samples: payload bytes identical to ffmpeg, values identical to `telemetry-parser` 0.4.0
   (scripts in scratch: val/bytes_and_times.py, val/values.py). `tests/test_gopro.py`: 8 tests pass.
@@ -30,10 +30,24 @@ Base: /tmp/claude-0/s/363937685147/scratchpad/data
   Learned weights did not help (0.187): new features are needed, not tuning.
 - `docs/research-market.md`, `docs/research-gopro.md`: written by sub-agents (Opus), read and accepted by the main session.
 
+## Done on 9.12 (block 2, until 11:20)
+- `momentcam/sensors.py`: level 1 features in physical units from ACCL / GYRO / GPS (strict validity filter) / audio,
+  rest rule, default weights (a first guess, not calibrated). `cli.py` rewritten: scan takes a file or a folder, joins chapters,
+  HiLight tags force a moment, clips keep the gpmd track, separate model file for GoPro, `info` command.
+  `tests/test_sensors.py`: 3 tests pass. Old tests still pass.
+- The owner asked (11:15): does it work on his camera (he thinks HERO12), what problem is solved, is it worth it, and what
+  is the plan for the next 10 hours. Answer given: yes as a personal tool with a Friday test, not as a business. Proposed plan:
+  1 HERO12 proof on a real file; 2 accuracy on real action footage (collect, label with Sonnet, calibrate, measure);
+  3 review page for the phone + one command on Windows + first-run guide; 4 moments -> draft 9:16 short (cheap version first);
+  5 GoPro Labs QR for record-only-when-moving on HERO12 (IMU trigger, no GPS); 6 summary and Friday checklist.
+  WAIT for his answer on the plan before steps 2-6. Step 1 was started without waiting because it answers his question.
+- HERO12 facts: no GPS; Labs and COHN supported (see docs/research-gopro.md).
+
 ## Sub-agents
 - The sub-agent for the GoPro reader was refused twice by the permission classifier, so the main session wrote it. Do not retry it.
-- Still running at 10:40: a Sonnet agent collecting long raw GoPro files into data/raw-gopro/ (manifest.json comes at the end;
-  files without an index are still downloading).
+- The Sonnet agent collecting raw GoPro files was stopped at 11:15 (by the owner or by the app when he interrupted).
+  Do NOT restart it unless he asks. data/raw-gopro/ holds 9 complete files (mostly city rides, no ski), no manifest;
+  files without an index are incomplete downloads.
 
 ## Queue (in this order)
 1. Level 1: per-second features from the sensors (acceleration energy, rotation, free fall and impact, GPS speed and altitude trend
